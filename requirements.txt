@@ -1,0 +1,22 @@
+# Environment
+flatland-rl==4.3.0
+
+# Graph ML
+torch>=2.3
+torch-geometric>=2.5
+
+# Data + metrics (ROC-AUC, PR-AUC, RMSE, MAE)
+numpy
+pandas
+scikit-learn
+
+# Experiment tracking + plots
+tensorboard
+wandb
+matplotlib
+tqdm
+pyyaml
+
+# Dev
+ipykernel
+pytest
