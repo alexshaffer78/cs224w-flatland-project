@@ -6,7 +6,7 @@ from collections import defaultdict
 from .rail_encoding import TrackGraphs, DIRS
 
 class TrainGraphs:
-    def __init__(self, track_graphs: TrackGraphs, agents, dist, time, max_steps, near_cnt, heading=False, norm=False):
+    def __init__(self, track_graphs: TrackGraphs, agents, dist, time, max_steps, near_cnt, heading=False):
         """TrainGraphs takes in the track_graphs, a list of agent dicts with features extracted from env using 
         util_encodings get_agents, dist numpy array from flatland, time in env, max_step in env, the near_cnt 
         cutoff for the max number of near edges, and heading bool to determine where or not heading is included
@@ -17,7 +17,6 @@ class TrainGraphs:
         self.time = time
         self.max_steps = max_steps
         self.heading=heading
-        self.norm = norm
 
         self.features, self.agents_cur, self.agents_src, self.agents_dst, self.on_map, self.malfs = self.get_agent_features()
         self.routes = self.get_routes(track_graphs.lossless_digraph_G)
@@ -89,8 +88,7 @@ class TrainGraphs:
 
             offset = condensed_G.nodes[cur]["length"] - 1 - seg_offset[(r_cur, c_cur, h_cur)]
             offset /= agent["max_speed"]
-            if self.norm:
-                offset /= self.max_steps
+            offset /= self.max_steps
 
             G.add_node(("agent", pid), ntype="agent", cell=(r_cur, c_cur), heading=h_cur, features=self.features[pid] + [offset])
             if self.on_map[pid]:
@@ -179,8 +177,7 @@ class TrainGraphs:
 
             offset = condensed_G.nodes[cur]["length"] - 1 - seg_offset[(r_cur, c_cur, h_cur)]
             offset /= agent["max_speed"]
-            if self.norm:
-                offset /= self.max_steps
+            offset /= self.max_steps
 
             G.add_node(("agent", pid), ntype="agent", cell=(r_cur, c_cur), heading=h_cur, features=self.features[pid] + [offset])
             if self.on_map[pid]:
@@ -237,11 +234,10 @@ class TrainGraphs:
             malf = agent["malfunction_down_counter"]
             dprt = max(agent["earliest_departure"] - self.time, 0)
             slack = (agent["latest_arrival"] - max(self.time, agent["earliest_departure"]) - remaining / agent["max_speed"])
-            if self.norm:
-                malf /= self.max_steps
-                dprt /= self.max_steps
-                slack /= self.max_steps
-                remaining /= self.max_steps
+            malf /= self.max_steps
+            dprt /= self.max_steps
+            slack /= self.max_steps
+            remaining /= self.max_steps
             feature = head if self.heading else []
             feature += state + [float(on), float(unreachable), remaining, speed, malf, dprt, slack]
 

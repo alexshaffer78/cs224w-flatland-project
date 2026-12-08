@@ -1,6 +1,5 @@
 from flatland.utils.rendertools import RenderTool
 from flatland.envs.graph.graph_rendering import add_flatland_styling
-from flatland.envs.agent_utils import EnvAgent
 
 from collections import defaultdict
 
@@ -8,6 +7,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 
 from .rail_encoding import DIRS
+from src.data.utils import get_agents
 
 EDGE_COLORS = {
     "move": "gray",
@@ -18,31 +18,6 @@ EDGE_COLORS = {
     "near": "purple",
     "next": "orange",
 }
-
-def get_agents(agents: list[EnvAgent]):
-    """Saves a list of EnvAgents from environment as a list of dictionaries so they can be accessed once
-    an environment instance has closed."""
-    res = []
-    for agent in agents:
-        map = {}
-        map["state"] = int(agent.state)
-        map["handle"] = agent.handle 
-        map["current_configuration"] = _convert_config(agent.current_configuration)
-        map["initial_configuration"] = _convert_config(agent.initial_configuration)
-        map["target"] = _convert_config(next(iter(agent.targets)))
-        map["speed"] = float(agent.speed_counter.speed)
-        map["malfunction_down_counter"] = int(agent.malfunction_handler.malfunction_down_counter)
-        map["earliest_departure"] = int(agent.earliest_departure)
-        map["latest_arrival"] = int(agent.latest_arrival)
-        map["max_speed"] = float(agent.speed_counter.max_speed)
-        res.append(map)
-    return res 
-
-def _convert_config(config):
-    if not config:
-        return None
-    (r, c), h = config
-    return ((int(r), int(c)), int(h))
 
 def render(env, renderer=None, figsize=(10, 10)):
     if renderer is None:
