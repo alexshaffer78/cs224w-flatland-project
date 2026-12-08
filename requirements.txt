@@ -1,5 +1,6 @@
 # Environment
 flatland-rl==4.3.0
+flatland-baselines @ git+https://github.com/flatland-association/flatland-baselines.git@v4.3.0
 
 # Graph ML
 torch>=2.3

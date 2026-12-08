@@ -1,0 +1,17 @@
+n_agents: 20
+x_dim: 40
+y_dim: 40
+n_cities: 3
+max_rail_pairs_in_city: 4
+grid_mode: false
+max_rails_between_cities: 2
+malfunction_duration_min: 20
+malfunction_duration_max: 50
+malfunction_interval: 540
+speed_ratios: [0.25, 0.25, 0.25, 0.25]
+line_length: 2
+hold_times: [20, 30, 40, 50]
+perturb_num_trains: 4
+interventions: 5
+perturb_start: 0.2
+perturb_end: 0.6

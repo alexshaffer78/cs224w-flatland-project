@@ -4,3 +4,7 @@ __pycache__/
 build/
 .ipynb_checkpoints/
 .DS_Store
+/data/
+logs/
+results/
+notebooks/results/
