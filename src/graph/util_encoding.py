@@ -20,6 +20,7 @@ EDGE_COLORS = {
 }
 
 def render(env, renderer=None, figsize=(10, 10)):
+    """Renders Flatland environment"""
     if renderer is None:
         renderer = RenderTool(env, gl="PILSVG")
     renderer.render_env(show=False, show_observations=False, show_predictions=False)
@@ -63,6 +64,7 @@ def get_positions_undirected(undirected_G: nx.Graph):
     return pos
 
 def get_condensed_undirected_positions(condensed_undirected_G: nx.Graph):
+    """Plotting function condensed undirected graph."""
     pos = {}
     for node, d in condensed_undirected_G.nodes(data=True):
         if d["junction"]:
@@ -73,6 +75,7 @@ def get_condensed_undirected_positions(condensed_undirected_G: nx.Graph):
     return pos
 
 def render_rail_graph(graph: nx.Graph, pos, figsize=(20, 20), node_size=12, arrowsize=8, width=0.8, env=None):
+    """Renderer for rail graph."""
     _, ax = plt.subplots(figsize=figsize)
     nx.draw_networkx(
         graph,
@@ -192,6 +195,7 @@ def get_plot_feats_condensed_undirected(G: nx.MultiDiGraph, agent_offset=0.4):
     return pos, color, size
 
 def render_train_graph(graph, pos, color, size, figsize=(30, 30), arrowsize=8, width=0.8, env=None):
+    """Render train graph."""
     _, ax = plt.subplots(figsize=figsize)
     nodes = list(graph.nodes)
     nx.draw_networkx_nodes(

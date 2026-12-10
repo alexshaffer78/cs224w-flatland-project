@@ -20,6 +20,7 @@ def get_agents(agents: list[EnvAgent]):
     return res 
 
 def _convert_config(config):
+    """converts agent configuration to tuple of ints"""
     if not config:
         return None
     (r, c), h = config

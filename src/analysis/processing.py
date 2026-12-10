@@ -9,6 +9,9 @@ def read_json(path):
         return json.load(f)
 
 def load_runs(root="data/results"):
+    """
+    Loads training results at root into a datafrae
+    """
     rows = []
     for run in sorted(Path(root).iterdir()):
         if not (run/"test_metrics.json").exists() or not (run/"config.json").exists() or not (run/"run_info.json").exists():
