@@ -76,6 +76,8 @@ Below is an overview of the directory. For an overview of .ipynb see the noteboo
     - rl_cfg.py: config dataclass for rl training 
 - src/analysis/
     - processing.py: convenience function turning evaluations jsons into df
+- src/envs/
+    - this is currently an empty folder but we intend to continue our Flatland project after the CS 224W is over and this is where you'll be able to find more extensive environment wrappers for reward engineering and a more detail RL and control phase of the project
 ## Notebooks
 Ordered by importance 
 - notebooks/analysis/
