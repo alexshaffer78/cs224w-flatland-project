@@ -228,7 +228,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--policy", default="shortest_path") # policy name
     parser.add_argument("--seeds", nargs=2, type=int, required=True) # range of seeds 
-    parser.add_argument("--raw", default="data/raw") # raw directory (we recommend defering to defaults)
+    parser.add_argument("--raw", default="data/raw") # raw directory for one layout, e.g. data/raw/30x30_5
     parser.add_argument("--out", default="data/processed") # out directory (we recommend defering to defaults)
     parser.add_argument("--formulations", nargs="+", default=FORMULATIONS, choices=FORMULATIONS) # formulations to use
     parser.add_argument("--near-cnt", type=int, default=3) # near_cnt edges to add

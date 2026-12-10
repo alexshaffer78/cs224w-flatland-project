@@ -124,7 +124,6 @@ def train(cfg, commit_fn = lambda: None):
     commit_fn is necessary for modal to commit data to volumes 
     For local training: leave as none
     For modal training: volume.commit() 
-    
     """
     set_seed(cfg.train_seed) # fix seed for replicability
     device = "cuda" if torch.cuda.is_available() else "cpu"

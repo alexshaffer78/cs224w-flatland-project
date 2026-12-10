@@ -12,7 +12,7 @@ from src.data.dataset import track_lap_pe
 from flatland.envs.step_utils.states import TrainState
 
 class FlatlandGraphEnv:
-    """Creates a wrapper for Flatland that gives observations in PyG graph form"""
+    """Creates a wrapper for Flatland env that gives observations in PyG graph form"""
     def __init__(self, layout_cfg, formulation="condensed_undirected", pe_k=16, near_cnt=3):
         """
         layout_cfg: environment configuration
@@ -43,12 +43,17 @@ class FlatlandGraphEnv:
 
     def observe(self):
         """
-        Converts environment observation to PyG graph
+        Converts environment observation from Flatland rail env to PyG graph.
+        The track_graph TrackGraph() is built once at the beginning of an episodes reducing compute.
+        The train_graph() TrainGrain() is built every timestep by adding agents according to their
+        current configuration in the rail network.
+
+        Returns: HeteroData of rail network at time t
         """
         agents = get_agents(self.env.agents)
         # turn tracks_graph (fixed for episode so save as attribute) into trains_graph
         train_graphs = TrainGraphs(self.tracks_graph, agents, self.env.distance_map.get(), self.env._elapsed_steps, self.env._max_episode_steps, self.near_cnt, heading=False)
-        # turns train TrainGraphs into PyG heterodata
+        # turns TrainGraphs into PyG heterodata
         g = snap_to_trains_pyg(train_graphs, self.formulation)
         if g is None:
             return None
@@ -56,8 +61,10 @@ class FlatlandGraphEnv:
         extra = torch.zeros((g["agent"].x.shape[0], 3))
         extra[:, 2] = self.env._elapsed_steps / self.env._max_episode_steps
         g["agent"].x = torch.cat([g["agent"].x, extra], dim=1)
-        # add positional encoding if required
+        # add positional encoding if required; this condition can only hold first env step
         if self.pe is None and self.pe_k > 0:
+            # avoid building the positional encoding more than once since purely determined by track strucure 
+            # this a major advantage of our positional encoding formulation
             self.pe = track_lap_pe(g, self.pe_k)
         if self.pe is not None:
             g["track"].pe = self.pe
